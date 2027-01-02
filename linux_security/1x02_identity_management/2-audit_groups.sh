@@ -5,7 +5,7 @@ do
 
     for group in disk docker shadow
     do
-        if [[ " $groups " == *" $group "* ]]; then
+        if echo "$groups" | grep -qw "$group"; then
             echo "$user:$group"
         fi
     done
